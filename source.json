@@ -1,8 +1,8 @@
 {
- "pdf": "https://www.liguedetirnpdc.fr/wp-content/uploads/2026-2027-CALENDRIER-GS-NPDC-V5-2.pdf",
- "fichier": "2026-2027-CALENDRIER-GS-NPDC-V5-2.pdf",
- "sha256": "655c85c0780dabbfae415794811f1e3f62f6530307e131db10684f1a422c0630",
- "recupereLe": "2026-10-19",
- "verifieLe": "2026-12-07",
- "miseAJourLigue": "2026-10-15"
+ "pdf": "https://www.liguedetirnpdc.fr/wp-content/uploads/2026-2027-CALENDRIER-GS-NPDC-V6.pdf",
+ "fichier": "2026-2027-CALENDRIER-GS-NPDC-V6.pdf",
+ "sha256": "2f592eb5513db000e0bb003135169fa24e4d234cbb73a36468b1319594256e51",
+ "recupereLe": "2026-12-14",
+ "verifieLe": "2026-12-14",
+ "miseAJourLigue": "2026-12-10"
 }

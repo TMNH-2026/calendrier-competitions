@@ -1,7 +1,7 @@
 {
- "source": "Ligue de tir Nord/Pas-de-Calais — calendrier prévisionnel des activités sportives, saison 2026/2027 (à jour au 15/10/2026)",
+ "source": "Ligue de tir Nord/Pas-de-Calais — calendrier prévisionnel des activités sportives, saison 2026/2027 (à jour au 10/12/2026)",
  "saison": "2026-2027",
- "miseAJour": "2026-10-15",
+ "miseAJour": "2026-12-10",
  "niveaux": {
   "france": "France",
   "regional": "Régional",
@@ -617,25 +617,7 @@
   {
    "debut": "2027-01-09",
    "fin": "2027-01-10",
-   "niveau": "tournoi",
-   "famille": "tournoi",
-   "titre": "Tournoi Nord 10 m, 5e tour",
-   "lieu": "Suivant zones : Jean Bart / La Madeleine / Le Cateau",
-   "disciplines": [
-    "c10",
-    "p10"
-   ],
-   "categories": [
-    "minime",
-    "cadet",
-    "junior",
-    "senior"
-   ]
-  },
-  {
-   "debut": "2027-01-09",
-   "fin": "2027-01-10",
-   "niveau": "tournoi",
+   "niveau": "regional",
    "famille": "championnat",
    "titre": "Championnat régional NPdC C10/AM10/P10/PV et P Std10/AF18",
    "lieu": "Bully-les-Mines",
@@ -648,8 +630,7 @@
     "cadet",
     "junior",
     "senior"
-   ],
-   "type": "date-limite"
+   ]
   },
   {
    "debut": "2027-01-10",
@@ -681,6 +662,24 @@
     "p10"
    ],
    "categories": [
+    "cadet",
+    "junior",
+    "senior"
+   ]
+  },
+  {
+   "debut": "2027-01-16",
+   "fin": "2027-01-17",
+   "niveau": "tournoi",
+   "famille": "tournoi",
+   "titre": "Tournoi Nord 10 m, 5e tour",
+   "lieu": "Suivant zones : Jean Bart / La Madeleine / Le Cateau",
+   "disciplines": [
+    "c10",
+    "p10"
+   ],
+   "categories": [
+    "minime",
     "cadet",
     "junior",
     "senior"
@@ -875,6 +874,22 @@
     "poussin",
     "benjamin",
     "minime"
+   ]
+  },
+  {
+   "debut": "2027-02-21",
+   "niveau": "tournoi",
+   "famille": "tournoi",
+   "titre": "Finale Tournoi 10 m PdC",
+   "lieu": "Calais",
+   "disciplines": [
+    "c10",
+    "p10"
+   ],
+   "categories": [
+    "cadet",
+    "junior",
+    "senior"
    ]
   },
   {
@@ -2035,5 +2050,5 @@
    ]
   }
  ],
- "pdf": "https://www.liguedetirnpdc.fr/wp-content/uploads/2026-2027-CALENDRIER-GS-NPDC-V5-2.pdf"
+ "pdf": "https://www.liguedetirnpdc.fr/wp-content/uploads/2026-2027-CALENDRIER-GS-NPDC-V6.pdf"
 }
