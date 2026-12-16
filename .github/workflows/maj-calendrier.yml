@@ -1,5 +1,6 @@
 # Chaque lundi matin, vérifie si la ligue a publié une nouvelle version du
-# calendrier et, si oui, met la page à jour. Lançable aussi à la main :
+# calendrier et, si oui, met la page à jour et ouvre un ticket qui liste ce
+# qui a changé, à reporter dans TirPerf. Lançable aussi à la main :
 # onglet Actions > « Mise à jour du calendrier » > Run workflow.
 name: Mise à jour du calendrier
 
@@ -47,6 +48,20 @@ jobs:
           git commit -m "$msg"
           git push origin HEAD:main
           git push --force origin HEAD:gh-pages
+
+      # TirPerf a sa propre liste des compétitions : rien ne s'y reporte tout seul.
+      # Un ticket dit ce que la ligue a changé, à reporter dans l'administration.
+      - name: Prévenir pour TirPerf
+        if: steps.maj.outputs.change == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME: ${{ steps.maj.outputs.resume }}
+        run: |
+          [ -f "$RUNNER_TEMP/ecarts.md" ] || exit 0
+          gh issue create --title "Nouveau calendrier de la ligue : à reporter dans TirPerf" \
+            --body-file "$RUNNER_TEMP/ecarts.md" \
+          || gh issue create --title "Nouveau calendrier de la ligue : à reporter dans TirPerf" \
+            --body "La ligue a publié $RESUME. Le détail des changements est dans le journal du robot."
 
       - name: Signaler l'échec
         if: failure()

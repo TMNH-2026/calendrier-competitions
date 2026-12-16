@@ -4,7 +4,9 @@ Mise à jour automatique du calendrier.
 1. Lit la page de la ligue et y repère le PDF du calendrier le plus récent
    (le nom du fichier change à chaque version : on ne s'y fie pas).
 2. Le télécharge et compare son empreinte avec celle déjà publiée.
-3. S'il a changé : l'extrait, le contrôle, et écrit calendrier.json.
+3. S'il a changé : l'extrait, le contrôle, et écrit calendrier.json ;
+   prépare aussi la liste de ce qui a changé ($RUNNER_TEMP/ecarts.md), dont le
+   workflow fait un ticket « à reporter dans TirPerf ».
 
 Code de sortie : 0 = à jour ou mis à jour ; 1 = problème (rien n'est publié).
 Écrit dans $GITHUB_OUTPUT « change=oui|verifie|non » et « resume=… ».
@@ -21,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from extraire import extraire, valider  # noqa: E402
+from ecarts import comparer  # noqa: E402
 
 PAGE = "https://www.liguedetirnpdc.fr/calendrier-gs/"
 RACINE = Path(__file__).resolve().parent.parent
@@ -66,6 +69,21 @@ def sortie(**kv):
                 o.write(f"{k}={v}\n")
 
 
+def ecrire_ecarts(precedent, data, nom):
+    """Prépare le texte du ticket « à reporter dans TirPerf » (hors du dépôt, rien n'est publié)."""
+    if not precedent:
+        return
+    texte, total = comparer(precedent, data)
+    print(f"Écarts avec la version précédente ({total}) :\n{texte}")
+    dossier = Path(os.environ.get("RUNNER_TEMP") or RACINE / "sources")
+    (dossier / "ecarts.md").write_text(
+        f"La ligue a publié **{nom}** (calendrier à jour au {data.get('miseAJour')}). "
+        f"calendrier.tmnh.fr est déjà à jour ; **TirPerf ne l'est pas** : reporter ces "
+        f"changements dans l'administration (Compétitions).\n\n{texte}\n",
+        encoding="utf-8")
+    sortie(ecarts=total)
+
+
 def main():
     html = telecharger(PAGE).decode("utf-8", "replace")
     url, tous = trouver_pdf(html)
@@ -98,6 +116,7 @@ def main():
         return 1
 
     nom = urllib.parse.unquote(url.rsplit("/", 1)[-1])
+    ecrire_ecarts(precedent, data, nom)
     data["pdf"] = url
     DONNEES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     SOURCE.write_text(json.dumps({
